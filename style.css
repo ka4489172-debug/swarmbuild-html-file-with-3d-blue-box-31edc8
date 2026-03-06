@@ -1,0 +1,51 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.scene {
+  perspective: 600px;
+  width: 200px;
+  height: 200px;
+}
+
+.box {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(30deg);
+  cursor: grab;
+  transition: transform 0.05s ease-out;
+}
+
+.box:active {
+  cursor: grabbing;
+}
+
+.face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(34, 197, 94, 0.85);
+  border: 2px solid rgba(22, 163, 74, 0.9);
+  backface-visibility: visible;
+}
+
+.face.front  { transform: translateZ(100px); }
+.face.back   { transform: rotateY(180deg) translateZ(100px); }
+.face.left   { transform: rotateY(-90deg) translateZ(100px); }
+.face.right  { transform: rotateY(90deg) translateZ(100px); }
+.face.top    { transform: rotateX(90deg) translateZ(100px); background: rgba(74, 222, 128, 0.9); }
+.face.bottom { transform: rotateX(-90deg) translateZ(100px); background: rgba(21, 128, 61, 0.9); }
